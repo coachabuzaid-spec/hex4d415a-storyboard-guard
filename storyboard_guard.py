@@ -47,3 +47,19 @@ def selftest():
 if __name__=="__main__":
     import json
     print(json.dumps(selftest()))
+
+
+def validate_timeline(doc,duration):
+    """Check contiguous, explicit millisecond scene ranges; no rendered-frame claims."""
+    if type(duration) is not int or not 1<=duration<=3600000:raise ValueError("invalid duration")
+    if not isinstance(doc,dict) or not isinstance(doc.get("scenes"),list) or not 1<=len(doc["scenes"])<=500:raise ValueError("invalid scene count")
+    end=0
+    for scene in doc["scenes"]:
+        if not isinstance(scene,dict):raise ValueError("scene required")
+        start,stop=scene.get("start_ms"),scene.get("end_ms")
+        if type(start) is not int or type(stop) is not int or start!=end or not start<stop<=duration:raise ValueError("gap, overlap or invalid timing")
+        if any(not isinstance(scene.get(k),list) or len(scene[k])>100 for k in ("protected_text_bounds","motion_envelope")):raise ValueError("invalid bounds count")
+        validate_scene(scene)
+        end=stop
+    if end!=duration:raise ValueError("incomplete timeline")
+    return {"scene_count":len(doc["scenes"]),"duration_ms":duration,"declared_layout_valid":True,"approved":False}

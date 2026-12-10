@@ -43,3 +43,4 @@ Apache-2.0. See LICENSE. Brand names are not licensed for endorsement.
 ## Commercial roadmap
 
 AI Visual Quality Inspector: planned USD 149 per workstation, perpetual license for a specified major version. The commercial product is not yet released or offered for purchase. This free module does not require payment.
+## 0.2.0-beta.1: validate_timeline checks contiguous integer millisecond scene timing, bounded scene/layout counts and complete declared coverage. No visual approval or rendered-frame measurement.
